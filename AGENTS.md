@@ -1,0 +1,5 @@
+# Project rules
+- Catalog lives in `products` table; seeded rows use `image_key` mapped to bundled assets in src/lib/coroaImages.ts, uploads set `image_url`. Why: keep original photos without re-uploading.
+- Orders are created only via `create_order` RPC (security definer) with a client_token for idempotency; anon has no direct table access. Why: protect customer data and avoid duplicates on refresh.
+- Storage bucket `coroas` is private (workspace blocks public buckets); images use 10-year signed URLs stored in the row.
+- Admin role assigned by trigger on signup for the configured admin email; roles in `user_roles`.

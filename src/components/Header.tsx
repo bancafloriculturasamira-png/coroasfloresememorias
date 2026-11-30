@@ -12,13 +12,13 @@ const Header = () => {
           </a>
 
           <nav className="hidden md:flex items-center gap-8">
-            <a href="#catalogo" className="text-muted-foreground hover:text-foreground transition-colors">
+            <a href="/#catalogo" className="text-muted-foreground hover:text-foreground transition-colors">
               Catálogo
             </a>
-            <a href="#dizeres-faixa" className="text-muted-foreground hover:text-foreground transition-colors">
+            <a href="/#dizeres-faixa" className="text-muted-foreground hover:text-foreground transition-colors">
               Dizeres/faixa
             </a>
-            <a href="#contato" className="text-muted-foreground hover:text-foreground transition-colors">
+            <a href="/#contato" className="text-muted-foreground hover:text-foreground transition-colors">
               Contato
             </a>
           </nav>
@@ -33,13 +33,13 @@ const Header = () => {
         </div>
 
         <nav className="flex md:hidden items-center justify-center gap-6 h-11 border-t border-border" aria-label="Menu móvel">
-          <a href="#catalogo" className="text-sm text-muted-foreground hover:text-foreground transition-colors">
+          <a href="/#catalogo" className="text-sm text-muted-foreground hover:text-foreground transition-colors">
             Catálogo
           </a>
-          <a href="#dizeres-faixa" className="text-sm text-muted-foreground hover:text-foreground transition-colors">
+          <a href="/#dizeres-faixa" className="text-sm text-muted-foreground hover:text-foreground transition-colors">
             Dizeres/faixa
           </a>
-          <a href="#contato" className="text-sm text-muted-foreground hover:text-foreground transition-colors">
+          <a href="/#contato" className="text-sm text-muted-foreground hover:text-foreground transition-colors">
             Contato
           </a>
         </nav>

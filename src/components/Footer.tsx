@@ -68,6 +68,7 @@ const Footer = () => {
 
         <div className="border-t border-background/10 mt-12 pt-8 text-center text-background/50 text-sm">
           <p>© {new Date().getFullYear()} Flores & Memórias. Todos os direitos reservados.</p>
+          <a href="/admin" className="inline-block mt-2 text-background/40 hover:text-background/70 text-xs">Área restrita</a>
         </div>
       </div>
     </footer>);

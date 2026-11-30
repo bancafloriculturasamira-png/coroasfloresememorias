@@ -1,51 +1,30 @@
+import { Link } from "react-router-dom";
 import { Button } from "@/components/ui/button";
-import { ShoppingCart } from "lucide-react";
+import { ShoppingBag } from "lucide-react";
+import { coroaImage } from "@/lib/coroaImages";
+import { formatPrice, type Product } from "@/lib/shop";
 
-interface ProductCardProps {
-  image: string;
-  title: string;
-  description: string;
-  price: string;
-  tag?: string;
-}
-
-const ProductCard = ({ image, title, description, price, tag }: ProductCardProps) => {
-  return (
-    <div className="group bg-card rounded-lg overflow-hidden shadow-card hover:shadow-card-hover transition-all duration-300 hover:-translate-y-1">
-      <div className="relative aspect-square overflow-hidden">
-        <img
-          src={image}
-          alt={title}
-          className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" />
-
-        {tag
-
-
-
-        }
-      </div>
-      <div className="p-6 space-y-4">
-        <h3 className="font-serif text-xl font-semibold text-card-foreground">{title}</h3>
-        <p className="text-muted-foreground text-sm leading-relaxed">{description}</p>
-        <div className="flex items-center justify-between pt-2">
-          <div>
-            <p className="text-sm text-muted-foreground">A partir de</p>
-            <p className="text-2xl font-serif font-bold text-primary">{price}</p>
-          </div>
-          <Button size="sm" className="gap-2" asChild>
-            <a
-              href={`https://wa.me/5511933758166?text=${encodeURIComponent(`Olá! Tenho interesse na ${title} - ${price}. Gostaria de mais informações.`)}`}
-              target="_blank"
-              rel="noopener noreferrer"
-            >
-              <ShoppingCart className="w-4 h-4" />
-              Encomendar
-            </a>
-          </Button>
+const ProductCard = ({ product }: { product: Product }) => (
+  <article className="group bg-card rounded-xl overflow-hidden shadow-card hover:shadow-card-hover transition-all duration-300 flex flex-col border border-border/60">
+    <Link to={`/encomendar/${product.id}`} className="relative aspect-[4/5] overflow-hidden bg-secondary block">
+      <img src={coroaImage(product)} alt={product.name} loading="lazy"
+        className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700" />
+    </Link>
+    <div className="p-6 flex flex-col flex-1 gap-3">
+      <h3 className="font-serif text-xl font-semibold text-card-foreground">{product.name}</h3>
+      {product.size && <p className="text-xs uppercase tracking-wider text-accent font-medium">Tamanho: {product.size}</p>}
+      <p className="text-muted-foreground text-sm leading-relaxed flex-1">{product.description}</p>
+      <div className="flex items-end justify-between pt-3 border-t border-border/60">
+        <div>
+          <p className="text-xs text-muted-foreground">A partir de</p>
+          <p className="text-2xl font-serif font-bold text-primary">{formatPrice(product.price)}</p>
         </div>
+        <Button className="gap-2" asChild>
+          <Link to={`/encomendar/${product.id}`}><ShoppingBag className="w-4 h-4" />ENCOMENDAR</Link>
+        </Button>
       </div>
-    </div>);
-
-};
+    </div>
+  </article>
+);
 
 export default ProductCard;

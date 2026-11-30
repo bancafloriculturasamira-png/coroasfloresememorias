@@ -41,15 +41,182 @@ export type Database = {
         }
         Relationships: []
       }
+      orders: {
+        Row: {
+          address: string
+          client_token: string
+          created_at: string
+          delivery_date: string
+          delivery_place: string
+          delivery_time: string
+          honoree_name: string
+          id: string
+          notes: string | null
+          order_number: number
+          phone: string
+          product_id: string | null
+          product_image: string | null
+          product_name: string
+          product_price: number | null
+          ready_photo_url: string | null
+          responsible_name: string
+          ribbon_text: string
+          seen: boolean
+          sender_name: string
+          status: string
+        }
+        Insert: {
+          address: string
+          client_token: string
+          created_at?: string
+          delivery_date: string
+          delivery_place: string
+          delivery_time: string
+          honoree_name: string
+          id?: string
+          notes?: string | null
+          order_number?: number
+          phone: string
+          product_id?: string | null
+          product_image?: string | null
+          product_name: string
+          product_price?: number | null
+          ready_photo_url?: string | null
+          responsible_name: string
+          ribbon_text: string
+          seen?: boolean
+          sender_name: string
+          status?: string
+        }
+        Update: {
+          address?: string
+          client_token?: string
+          created_at?: string
+          delivery_date?: string
+          delivery_place?: string
+          delivery_time?: string
+          honoree_name?: string
+          id?: string
+          notes?: string | null
+          order_number?: number
+          phone?: string
+          product_id?: string | null
+          product_image?: string | null
+          product_name?: string
+          product_price?: number | null
+          ready_photo_url?: string | null
+          responsible_name?: string
+          ribbon_text?: string
+          seen?: boolean
+          sender_name?: string
+          status?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "orders_product_id_fkey"
+            columns: ["product_id"]
+            isOneToOne: false
+            referencedRelation: "products"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      products: {
+        Row: {
+          available: boolean
+          created_at: string
+          description: string
+          id: string
+          image_key: string | null
+          image_url: string | null
+          name: string
+          price: number
+          size: string
+          sort_order: number
+        }
+        Insert: {
+          available?: boolean
+          created_at?: string
+          description?: string
+          id?: string
+          image_key?: string | null
+          image_url?: string | null
+          name: string
+          price?: number
+          size?: string
+          sort_order?: number
+        }
+        Update: {
+          available?: boolean
+          created_at?: string
+          description?: string
+          id?: string
+          image_key?: string | null
+          image_url?: string | null
+          name?: string
+          price?: number
+          size?: string
+          sort_order?: number
+        }
+        Relationships: []
+      }
+      user_roles: {
+        Row: {
+          id: string
+          role: Database["public"]["Enums"]["app_role"]
+          user_id: string
+        }
+        Insert: {
+          id?: string
+          role: Database["public"]["Enums"]["app_role"]
+          user_id: string
+        }
+        Update: {
+          id?: string
+          role?: Database["public"]["Enums"]["app_role"]
+          user_id?: string
+        }
+        Relationships: []
+      }
     }
     Views: {
       [_ in never]: never
     }
     Functions: {
-      [_ in never]: never
+      create_order: {
+        Args: {
+          _address: string
+          _client_token: string
+          _delivery_date: string
+          _delivery_place: string
+          _delivery_time: string
+          _honoree_name: string
+          _notes: string
+          _phone: string
+          _product_id: string
+          _responsible_name: string
+          _ribbon_text: string
+          _sender_name: string
+        }
+        Returns: {
+          created_at: string
+          image_key: string
+          order_number: number
+          product_image: string
+          product_name: string
+          product_price: number
+        }[]
+      }
+      has_role: {
+        Args: {
+          _role: Database["public"]["Enums"]["app_role"]
+          _user_id: string
+        }
+        Returns: boolean
+      }
     }
     Enums: {
-      [_ in never]: never
+      app_role: "admin"
     }
     CompositeTypes: {
       [_ in never]: never
@@ -176,6 +343,8 @@ export type CompositeTypes<
 
 export const Constants = {
   public: {
-    Enums: {},
+    Enums: {
+      app_role: ["admin"],
+    },
   },
 } as const

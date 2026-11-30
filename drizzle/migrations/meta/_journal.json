@@ -1,0 +1,27 @@
+{
+  "version": "7",
+  "dialect": "postgresql",
+  "entries": [
+    {
+      "idx": 0,
+      "version": "7",
+      "when": 1796082855753,
+      "tag": "0000_catalogo_pedidos_admin",
+      "breakpoints": true
+    },
+    {
+      "idx": 1,
+      "version": "7",
+      "when": 1796082880067,
+      "tag": "0001_storage_policies_admin_email",
+      "breakpoints": true
+    },
+    {
+      "idx": 2,
+      "version": "7",
+      "when": 1796083107771,
+      "tag": "0002_fix_products_read_policy",
+      "breakpoints": true
+    }
+  ]
+}
