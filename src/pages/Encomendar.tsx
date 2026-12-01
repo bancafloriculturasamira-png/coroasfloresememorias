@@ -13,7 +13,7 @@ import { Textarea } from "@/components/ui/textarea";
 import { Label } from "@/components/ui/label";
 import { supabase } from "@/integrations/supabase/client";
 import { absoluteImage, coroaImage } from "@/lib/coroaImages";
-import { buildFicha, formatPrice, SHOP_WHATSAPP, waLink } from "@/lib/shop";
+import { buildFicha, formatPrice, type Product, SHOP_WHATSAPP, waLink } from "@/lib/shop";
 
 const schema = z.object({
   honoree_name: z.string().trim().min(1, "Informe o nome do homenageado").max(150),
@@ -158,7 +158,7 @@ const Encomendar = () => {
                 <p className="text-xs uppercase tracking-[0.2em] text-accent font-medium">Modelo escolhido</p>
                 <h1 className="font-serif text-3xl font-bold">{product.name}</h1>
                 {product.size && <p className="text-sm text-muted-foreground">Tamanho: {product.size}</p>}
-                <p className="text-2xl font-serif font-bold text-primary mt-1">{formatPrice(product.promo_price ?? product.price)}</p>
+                <p className="text-2xl font-serif font-bold text-primary mt-1">{formatPrice((product as Product).promo_price ?? product.price)}</p>
                 <p className="text-sm text-muted-foreground mt-2">{product.description}</p>
               </div>
             </aside>
