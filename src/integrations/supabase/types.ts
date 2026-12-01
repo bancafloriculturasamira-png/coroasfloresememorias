@@ -207,6 +207,18 @@ export type Database = {
           product_price: number
         }[]
       }
+      get_order_tracking: {
+        Args: { _token: string }
+        Returns: {
+          delivery_date: string
+          delivery_time: string
+          honoree_name: string
+          order_number: number
+          product_name: string
+          ready_photo_url: string
+          status: string
+        }[]
+      }
       has_role: {
         Args: {
           _role: Database["public"]["Enums"]["app_role"]

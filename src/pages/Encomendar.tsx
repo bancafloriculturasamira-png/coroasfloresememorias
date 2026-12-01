@@ -30,7 +30,7 @@ const schema = z.object({
 type Form = { honoree_name: string; sender_name: string; delivery_place: string; address: string; ribbon_text: string; delivery_date: string; delivery_time: string; responsible_name: string; phone: string; notes: string };
 const empty: Form = { honoree_name: "", sender_name: "", delivery_place: "", address: "", ribbon_text: "", delivery_date: "", delivery_time: "", responsible_name: "", phone: "", notes: "" };
 
-type Done = Form & { order_number: number; product_name: string; product_price: number | null; image: string; status: string };
+type Done = Form & { order_number: number; product_name: string; product_price: number | null; image: string; status: string; token?: string };
 
 const fields: { key: keyof Form; label: string; type?: string; placeholder?: string; area?: boolean; full?: boolean }[] = [
   { key: "honoree_name", label: "Nome do homenageado *", placeholder: "Ex.: Maria da Silva" },
@@ -84,7 +84,7 @@ const Encomendar = () => {
     },
     onSuccess: (r) => {
       const d: Done = { ...form, order_number: r.order_number, product_name: r.product_name, product_price: r.product_price,
-        image: coroaImage({ image_url: r.product_image, image_key: r.image_key }), status: "PEDIDO RECEBIDO" };
+        image: coroaImage({ image_url: r.product_image, image_key: r.image_key }), status: "PEDIDO RECEBIDO", token };
       sessionStorage.setItem(`${storeKey}-done`, JSON.stringify(d));
       sessionStorage.removeItem(`${storeKey}-token`);
       setDone(d);
@@ -127,9 +127,15 @@ const Encomendar = () => {
               </p>
             </div>
             <OrderSheet order={done} image={done.image} />
+            {done.token && (
+              <p className="text-center text-sm text-muted-foreground">
+                Acompanhe o pedido e veja a foto da coroa pronta em:{" "}
+                <Link to={`/acompanhar/${done.token}`} className="text-primary font-semibold underline">página do seu pedido</Link>
+              </p>
+            )}
             <div className="flex flex-col sm:flex-row gap-3 justify-center">
               <Button size="lg" className="gap-2" asChild>
-                <a href={waLink(SHOP_WHATSAPP, buildFicha({ ...done, notes: done.notes || null, photo: absoluteImage(done.image) }))} target="_blank" rel="noopener noreferrer">
+                <a href={waLink(SHOP_WHATSAPP, buildFicha({ ...done, notes: done.notes || null, photo: absoluteImage(done.image) }) + (done.token ? `\n\nAcompanhar: ${window.location.origin}/acompanhar/${done.token}` : ""))} target="_blank" rel="noopener noreferrer">
                   <MessageCircle className="w-5 h-5" /> Enviar ficha pelo WhatsApp
                 </a>
               </Button>

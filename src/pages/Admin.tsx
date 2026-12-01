@@ -143,7 +143,7 @@ const OrdersTab = ({ products }: { products: Product[] }) => {
                 </Select>
                 <Button variant="outline" className="gap-2" onClick={() => window.print()}><Printer className="w-4 h-4" />Imprimir</Button>
                 <Button variant="outline" className="gap-2" asChild>
-                  <a href={waLink(open.phone, `Olá, ${open.responsible_name}! Recebemos seu pedido nº ${open.order_number} (${open.product_name}). Status: ${open.status}. — Flores & Memórias`)} target="_blank" rel="noopener noreferrer"><MessageCircle className="w-4 h-4" />Confirmar ao cliente</a>
+                  <a href={waLink(open.phone, `Olá, ${open.responsible_name}! Recebemos seu pedido nº ${open.order_number} (${open.product_name}). Status: ${open.status}.\nAcompanhe e veja a foto da coroa pronta: ${window.location.origin}/acompanhar/${open.client_token} — Flores & Memórias`)} target="_blank" rel="noopener noreferrer"><MessageCircle className="w-4 h-4" />Confirmar ao cliente</a>
                 </Button>
               </div>
             </div>
@@ -255,7 +255,7 @@ const ReadyTab = () => {
           </Button>
           {order.ready_photo_url && (
             <Button variant="accent" className="gap-2 w-full" asChild>
-              <a href={waLink(order.phone, `Olá, ${order.responsible_name}! A coroa do pedido nº ${order.order_number} (${order.product_name}) em homenagem a ${order.honoree_name} está pronta para entrega.\n\nVeja a foto: ${order.ready_photo_url}\n\nFlores & Memórias`)} target="_blank" rel="noopener noreferrer">
+              <a href={waLink(order.phone, `Olá, ${order.responsible_name}! A coroa do pedido nº ${order.order_number} (${order.product_name}) em homenagem a ${order.honoree_name} está pronta para entrega.\n\nVeja a foto: ${window.location.origin}/acompanhar/${order.client_token}\n\nFlores & Memórias`)} target="_blank" rel="noopener noreferrer">
                 <MessageCircle className="w-4 h-4" />4. Enviar foto ao cliente pelo WhatsApp</a>
             </Button>
           )}
