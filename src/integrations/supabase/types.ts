@@ -23,6 +23,7 @@ export type Database = {
           nome: string
           telefone: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           id?: string
@@ -67,6 +68,7 @@ export type Database = {
           sender_name: string
           status: string
         }
+        ComputedFields: never
         Insert: {
           address: string
           client_token: string
@@ -137,9 +139,11 @@ export type Database = {
           image_url: string | null
           name: string
           price: number
+          promo_price: number | null
           size: string
           sort_order: number
         }
+        ComputedFields: never
         Insert: {
           available?: boolean
           created_at?: string
@@ -149,6 +153,7 @@ export type Database = {
           image_url?: string | null
           name: string
           price?: number
+          promo_price?: number | null
           size?: string
           sort_order?: number
         }
@@ -161,6 +166,7 @@ export type Database = {
           image_url?: string | null
           name?: string
           price?: number
+          promo_price?: number | null
           size?: string
           sort_order?: number
         }
@@ -172,6 +178,7 @@ export type Database = {
           role: Database["public"]["Enums"]["app_role"]
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           id?: string
           role: Database["public"]["Enums"]["app_role"]
