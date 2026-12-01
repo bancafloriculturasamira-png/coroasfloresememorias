@@ -8,3 +8,4 @@
 - Ready-order shortcuts reuse the admin orders cache and select orders by number, so status updates refresh the shortcuts without a separate selection flow.
 - Admin order edits patch only tribute and scheduled-delivery fields and read back the saved row, preserving price, customer identity, status and tracking token.
 - Order deletion uses a shared confirmation control under existing admin-only RLS, verifies the deleted ID, and refreshes all order caches so shortcuts and completed totals stay consistent.
+- Finance queries paginate orders by creation date using São Paulo calendar-day bounds and integer-cent sums; totals represent order values, not settled revenue, and payment methods remain explicitly unknown until persisted payment records exist.

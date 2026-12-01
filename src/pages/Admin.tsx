@@ -18,6 +18,7 @@ import OrderSheet from "@/components/OrderSheet";
 import OrderEditor from "@/components/OrderEditor";
 import DeleteOrderButton from "@/components/DeleteOrderButton";
 import CompletedOrdersTab from "@/components/CompletedOrdersTab";
+import FinancialTab from "@/components/FinancialTab";
 import { readyOrders } from "@/lib/readyOrders";
 import { coroaImage } from "@/lib/coroaImages";
 import { fetchProducts, formatDate, formatPrice, ORDER_STATUSES, waLink, type Order, type Product } from "@/lib/shop";
@@ -416,11 +417,13 @@ const Admin = () => {
             <TabsTrigger value="pronta">COROA PRONTA</TabsTrigger>
             <TabsTrigger value="finalizados">PEDIDOS FINALIZADOS</TabsTrigger>
             <TabsTrigger value="catalogo">Catálogo</TabsTrigger>
+            <TabsTrigger value="financeiro">Financeiro</TabsTrigger>
           </TabsList>
           <TabsContent value="pedidos"><OrdersTab products={products} /></TabsContent>
           <TabsContent value="pronta"><ReadyTab /></TabsContent>
           <TabsContent value="finalizados"><CompletedOrdersTab products={products} /></TabsContent>
           <TabsContent value="catalogo"><CatalogTab products={products} /></TabsContent>
+          <TabsContent value="financeiro"><FinancialTab /></TabsContent>
         </Tabs>
       </main>
     </div>

@@ -1,4 +1,5 @@
 # Roadmap
+- [x] Aba Financeiro ao lado de Catálogo com períodos, pedidos e totais; formas de pagamento sem registro indicadas como não informadas
 - [x] Exclusão administrativa de pedidos com confirmação e atualização dos totais
 - [x] Link Presentes ao lado de Contato no menu superior, para a loja indicada
 - [ ] Abrir pagamento integrado por Pix/cartão ao finalizar, sem Shopify, mantendo catálogo e painel — aguarda conexão compatível
