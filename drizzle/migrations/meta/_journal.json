@@ -29,6 +29,13 @@
       "when": 1796083333643,
       "tag": "0003_order_tracking",
       "breakpoints": true
+    },
+    {
+      "idx": 4,
+      "version": "7",
+      "when": 1796083773550,
+      "tag": "0004_restrict_coroas_read",
+      "breakpoints": true
     }
   ]
 }
