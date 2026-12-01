@@ -2,6 +2,7 @@ import { useQuery } from "@tanstack/react-query";
 import { Loader2 } from "lucide-react";
 import { supabase } from "@/integrations/supabase/client";
 import { Button } from "@/components/ui/button";
+import DeleteOrderButton from "@/components/DeleteOrderButton";
 import { completedOrdersSummary } from "@/lib/completedOrders";
 import { coroaImage } from "@/lib/coroaImages";
 import { formatPrice, type Order, type Product } from "@/lib/shop";
@@ -46,6 +47,7 @@ export default function CompletedOrdersTab({ products }: { products: Product[] }
                   <p className="text-xs text-muted-foreground break-words">{order.delivery_place}</p>
                   <p className="text-sm">Recebido por: {order.delivered_to || "Não informado"}</p>
                   <p className="text-xs text-muted-foreground">{order.delivered_at ? `Entregue em ${new Date(order.delivered_at).toLocaleString("pt-BR", { dateStyle: "short", timeStyle: "short" })}` : "Horário da entrega não informado"}</p>
+                  <DeleteOrderButton order={order} />
                 </div>
               </article>
             );

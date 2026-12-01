@@ -16,6 +16,7 @@ import { Badge } from "@/components/ui/badge";
 import { useToast } from "@/hooks/use-toast";
 import OrderSheet from "@/components/OrderSheet";
 import OrderEditor from "@/components/OrderEditor";
+import DeleteOrderButton from "@/components/DeleteOrderButton";
 import CompletedOrdersTab from "@/components/CompletedOrdersTab";
 import { readyOrders } from "@/lib/readyOrders";
 import { coroaImage } from "@/lib/coroaImages";
@@ -137,7 +138,7 @@ const OrdersTab = ({ products }: { products: Product[] }) => {
           <DialogHeader><DialogTitle>Ficha do pedido</DialogTitle></DialogHeader>
           {open && (
             <div className="space-y-4">
-              <OrderEditor key={open.id} order={open} onSaved={setOpen} />
+              <div className="flex flex-wrap gap-2"><OrderEditor key={open.id} order={open} onSaved={setOpen} /><DeleteOrderButton order={open} onDeleted={() => setOpen(null)} /></div>
               <OrderSheet order={open} image={orderImage(open, products)} />
               {open.ready_photo_url && <div><p className="text-sm font-semibold mb-2">Coroa pronta</p><img src={open.ready_photo_url} alt="Coroa pronta" className="max-h-64 rounded" /></div>}
               <div className="flex flex-wrap gap-3 items-center">
@@ -317,6 +318,7 @@ const ReadyTab = () => {
       {order && (
         <div className="bg-card border border-border rounded-lg p-4 space-y-4">
           <p><strong>Nº {order.order_number}</strong> — {order.product_name} · {order.honoree_name}<br /><span className="text-sm text-muted-foreground">{order.responsible_name} · {order.phone} · {order.status}</span></p>
+          <DeleteOrderButton order={order} onDeleted={() => setNum("")} />
           <div className="grid grid-cols-2 gap-3">
             <div><p className="text-sm font-semibold mb-1.5">Modelo solicitado</p><img src={orderImage(order, products as Product[])} alt={order.product_name} className="w-full aspect-[3/4] object-cover rounded" /></div>
             <div><p className="text-sm font-semibold mb-1.5">{preview ? "Foto selecionada" : "Coroa pronta"}</p>{preview || order.ready_photo_url ? <img src={preview || order.ready_photo_url || ""} alt="Coroa pronta" className="w-full aspect-[3/4] object-contain rounded bg-secondary" /> : <div className="w-full aspect-[3/4] rounded border border-dashed border-border flex items-center justify-center text-xs text-muted-foreground text-center p-2">Ainda sem foto</div>}</div>
