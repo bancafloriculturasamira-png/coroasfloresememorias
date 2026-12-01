@@ -88,7 +88,7 @@ const Encomendar = () => {
       sessionStorage.setItem(`${storeKey}-done`, JSON.stringify(d));
       sessionStorage.removeItem(`${storeKey}-token`);
       setDone(d);
-      supabase.functions.invoke("notify-order", { body: { order_number: r.order_number, client_token: token } }).catch(() => {});
+      supabase.functions.invoke("notify-order", { body: { order_number: r.order_number, client_token: token, ...(d.image.startsWith("/") ? { image_path: d.image } : {}) } }).catch(() => {});
     },
   });
 

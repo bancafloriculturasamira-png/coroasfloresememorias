@@ -1,1 +1,11 @@
 project_id = "bkyvqjmzjnepuymzffye"
+
+[functions]
+  [functions.auth-email-hook]
+    verify_jwt = false
+
+  [functions.preview-transactional-email]
+    verify_jwt = false
+
+  [functions.notify-order]
+    verify_jwt = false
