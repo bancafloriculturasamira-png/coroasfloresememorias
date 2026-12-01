@@ -161,7 +161,7 @@ const OrdersTab = ({ products }: { products: Product[] }) => {
 };
 
 /* ---------- Catálogo ---------- */
-const emptyP = { name: "", description: "", size: "", price: "", available: true, sort_order: "0" };
+const emptyP = { name: "", description: "", size: "", price: "", promo_price: "", available: true, sort_order: "0" };
 const CatalogTab = ({ products }: { products: Product[] }) => {
   const qc = useQueryClient();
   const { toast } = useToast();
@@ -169,7 +169,7 @@ const CatalogTab = ({ products }: { products: Product[] }) => {
   const [f, setF] = useState(emptyP);
   const [file, setFile] = useState<File | null>(null);
   useEffect(() => {
-    if (edit && edit !== "new") setF({ name: edit.name, description: edit.description, size: edit.size, price: String(edit.price), available: edit.available, sort_order: String(edit.sort_order) });
+    if (edit && edit !== "new") setF({ name: edit.name, description: edit.description, size: edit.size, price: String(edit.price), promo_price: edit.promo_price ? String(edit.promo_price) : "", available: edit.available, sort_order: String(edit.sort_order) });
     else setF({ ...emptyP, sort_order: String(products.length + 1) });
     setFile(null);
   }, [edit, products.length]);
@@ -177,7 +177,9 @@ const CatalogTab = ({ products }: { products: Product[] }) => {
     mutationFn: async () => {
       const price = Number(f.price.replace(",", "."));
       if (!f.name.trim() || !(price > 0)) throw new Error("Informe nome e preço válido.");
-      const row: Partial<Product> = { name: f.name.trim(), description: f.description.trim(), size: f.size.trim(), price, available: f.available, sort_order: Number(f.sort_order) || 0 };
+      const promo = f.promo_price.trim() ? Number(f.promo_price.replace(",", ".")) : null;
+      if (promo !== null && !(promo > 0 && promo < price)) throw new Error("A promoção deve ser menor que o preço.");
+      const row: Partial<Product> = { name: f.name.trim(), description: f.description.trim(), size: f.size.trim(), price, promo_price: promo, available: f.available, sort_order: Number(f.sort_order) || 0 };
       if (file) row.image_url = await uploadImage(file, "produtos");
       const res = edit === "new" ? await supabase.from("products").insert(row as Product) : await supabase.from("products").update(row).eq("id", (edit as Product).id);
       if (res.error) throw res.error;
@@ -198,7 +200,7 @@ const CatalogTab = ({ products }: { products: Product[] }) => {
             <img src={coroaImage(p)} alt={p.name} className="w-24 object-cover" />
             <div className="p-3 flex-1 min-w-0 space-y-1">
               <p className="font-semibold truncate">{p.name}</p>
-              <p className="text-sm text-primary font-bold">{formatPrice(p.price)}</p>
+              <p className="text-sm text-primary font-bold">{p.promo_price ? <><span className="line-through text-muted-foreground font-normal mr-1">{formatPrice(p.price)}</span>{formatPrice(p.promo_price)}</> : formatPrice(p.price)}</p>
               <p className="text-xs text-muted-foreground">{p.available ? "Disponível" : "Indisponível"}{p.size ? ` · ${p.size}` : ""}</p>
               <div className="flex gap-2 pt-1">
                 <Button size="sm" variant="outline" onClick={() => setEdit(p)}><Pencil className="w-3 h-3" /></Button>
@@ -214,9 +216,10 @@ const CatalogTab = ({ products }: { products: Product[] }) => {
           <div className="space-y-3">
             <div><Label>Nome</Label><Input value={f.name} onChange={(e) => setF({ ...f, name: e.target.value })} /></div>
             <div><Label>Descrição</Label><Textarea value={f.description} onChange={(e) => setF({ ...f, description: e.target.value })} /></div>
-            <div className="grid grid-cols-3 gap-3">
+            <div className="grid grid-cols-2 sm:grid-cols-4 gap-3">
               <div><Label>Tamanho</Label><Input value={f.size} placeholder="Ex.: 1,20 m" onChange={(e) => setF({ ...f, size: e.target.value })} /></div>
               <div><Label>Preço (R$)</Label><Input inputMode="decimal" value={f.price} onChange={(e) => setF({ ...f, price: e.target.value })} /></div>
+              <div><Label>Promoção (R$)</Label><Input inputMode="decimal" placeholder="Opcional" value={f.promo_price} onChange={(e) => setF({ ...f, promo_price: e.target.value })} /></div>
               <div><Label>Ordem</Label><Input type="number" value={f.sort_order} onChange={(e) => setF({ ...f, sort_order: e.target.value })} /></div>
             </div>
             <div><Label>Fotografia</Label><Input type="file" accept="image/*" onChange={(e) => setFile(e.target.files?.[0] ?? null)} /></div>

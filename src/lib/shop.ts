@@ -1,7 +1,7 @@
 import { supabase } from "@/integrations/supabase/client";
 import type { Tables } from "@/integrations/supabase/types";
 
-export type Product = Tables<"products">;
+export type Product = Tables<"products"> & { promo_price?: number | null };
 export type Order = Tables<"orders">;
 
 export const SHOP_WHATSAPP = "5511933758166";

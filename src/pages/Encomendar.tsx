@@ -158,7 +158,7 @@ const Encomendar = () => {
                 <p className="text-xs uppercase tracking-[0.2em] text-accent font-medium">Modelo escolhido</p>
                 <h1 className="font-serif text-3xl font-bold">{product.name}</h1>
                 {product.size && <p className="text-sm text-muted-foreground">Tamanho: {product.size}</p>}
-                <p className="text-2xl font-serif font-bold text-primary mt-1">{formatPrice(product.price)}</p>
+                <p className="text-2xl font-serif font-bold text-primary mt-1">{formatPrice(product.promo_price ?? product.price)}</p>
                 <p className="text-sm text-muted-foreground mt-2">{product.description}</p>
               </div>
             </aside>

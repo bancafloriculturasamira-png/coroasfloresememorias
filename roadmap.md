@@ -2,6 +2,8 @@
 - [x] Aba Financeiro ao lado de Catálogo com períodos, pedidos e totais; formas de pagamento sem registro indicadas como não informadas
 - [x] Exclusão administrativa de pedidos com confirmação e atualização dos totais
 - [x] Link Presentes ao lado de Contato no menu superior, para a loja indicada
+- [x] Preço promocional opcional no cadastro do catálogo, exibido no site
+- [ ] Conexão PicPay Empresas — aguarda confirmação do usuário
 - [ ] Abrir pagamento integrado por Pix/cartão ao finalizar, sem Shopify, mantendo catálogo e painel — aguarda conexão compatível
 - [x] Edição administrativa do falecido, faixa, local e horário do pedido
 - [x] Atalhos clicáveis dos pedidos PRONTO PARA ENTREGA na aba COROA PRONTA

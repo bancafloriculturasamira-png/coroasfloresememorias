@@ -16,8 +16,13 @@ const ProductCard = ({ product }: { product: Product }) => (
       <p className="text-muted-foreground text-sm leading-relaxed flex-1">{product.description}</p>
       <div className="flex items-end justify-between pt-3 border-t border-border/60">
         <div>
-          <p className="text-xs text-muted-foreground">A partir de</p>
-          <p className="text-2xl font-serif font-bold text-primary">{formatPrice(product.price)}</p>
+          {product.promo_price ? (<>
+            <p className="text-xs font-bold text-destructive uppercase">Promoção · <span className="line-through text-muted-foreground font-normal">{formatPrice(product.price)}</span></p>
+            <p className="text-2xl font-serif font-bold text-primary">{formatPrice(product.promo_price)}</p>
+          </>) : (<>
+            <p className="text-xs text-muted-foreground">A partir de</p>
+            <p className="text-2xl font-serif font-bold text-primary">{formatPrice(product.price)}</p>
+          </>)}
         </div>
         <Button className="gap-2" asChild>
           <Link to={`/encomendar/${product.id}`}><ShoppingBag className="w-4 h-4" />ENCOMENDAR</Link>
