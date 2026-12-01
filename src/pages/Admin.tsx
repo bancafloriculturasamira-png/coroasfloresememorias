@@ -228,6 +228,7 @@ const ReadyTab = () => {
   const qc = useQueryClient();
   const { toast } = useToast();
   const { data: orders = [] } = useOrders();
+  const { data: products = [] } = useQuery({ queryKey: ["products", "admin"], queryFn: async () => (await supabase.from("products").select("*")).data ?? [] });
   const [num, setNum] = useState("");
   const [file, setFile] = useState<File | null>(null);
   const order = orders.find((o) => String(o.order_number) === num.trim());
@@ -248,7 +249,10 @@ const ReadyTab = () => {
       {order && (
         <div className="bg-card border border-border rounded-lg p-4 space-y-4">
           <p><strong>Nº {order.order_number}</strong> — {order.product_name} · {order.honoree_name}<br /><span className="text-sm text-muted-foreground">{order.responsible_name} · {order.phone} · {order.status}</span></p>
-          {order.ready_photo_url && <img src={order.ready_photo_url} alt="Coroa pronta" className="max-h-72 rounded" />}
+          <div className="grid grid-cols-2 gap-3">
+            <div><p className="text-sm font-semibold mb-1.5">Modelo solicitado</p><img src={orderImage(order, products as Product[])} alt={order.product_name} className="w-full aspect-[3/4] object-cover rounded" /></div>
+            <div><p className="text-sm font-semibold mb-1.5">Coroa pronta</p>{order.ready_photo_url ? <img src={order.ready_photo_url} alt="Coroa pronta" className="w-full aspect-[3/4] object-cover rounded" /> : <div className="w-full aspect-[3/4] rounded border border-dashed border-border flex items-center justify-center text-xs text-muted-foreground text-center p-2">Ainda sem foto</div>}</div>
+          </div>
           <div><Label>2. Foto da coroa pronta</Label><Input type="file" accept="image/*" capture="environment" onChange={(e) => setFile(e.target.files?.[0] ?? null)} className="mt-1.5" /></div>
           <Button className="gap-2 w-full" onClick={() => save.mutate()} disabled={!file || save.isPending}>
             {save.isPending ? <Loader2 className="w-4 h-4 animate-spin" /> : <><Camera className="w-4 h-4" />3. Salvar foto e marcar PRONTO PARA ENTREGA</>}
