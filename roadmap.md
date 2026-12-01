@@ -1,4 +1,5 @@
 # Roadmap
+- [x] Mostrar recebedor e horário acima da foto no link do cliente
 - [x] Aba PEDIDOS FINALIZADOS com todos os pedidos entregues e total abaixo
 - [x] Catálogo no banco + página de encomenda + ficha + painel admin (pedidos, catálogo, Coroa Pronta)
 - [x] E-mail automático da ficha configurado (ativa após verificação do domínio)

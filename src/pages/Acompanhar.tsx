@@ -7,6 +7,7 @@ import Footer from "@/components/Footer";
 import { Button } from "@/components/ui/button";
 import { supabase } from "@/integrations/supabase/client";
 import { formatDate } from "@/lib/shop";
+import { formatDeliveryTime } from "@/lib/deliveryTime";
 
 const Acompanhar = () => {
   const { token = "" } = useParams();
@@ -14,7 +15,7 @@ const Acompanhar = () => {
   const { data, isLoading } = useQuery({
     queryKey: ["tracking", token], enabled: valid, refetchInterval: 30000,
     queryFn: async () => {
-      const { data, error } = await supabase.rpc("get_order_tracking", { _token: token });
+      const { data, error } = await supabase.rpc("get_order_delivery_tracking", { _token: token });
       if (error) throw error;
       return data[0] ?? null;
     },
@@ -32,6 +33,13 @@ const Acompanhar = () => {
             <h1 className="font-serif text-3xl md:text-4xl font-bold">Pedido nº {data.order_number}</h1>
             <p className="text-muted-foreground">{data.product_name} em homenagem a <strong className="text-foreground">{data.honoree_name}</strong><br />Entrega em {formatDate(data.delivery_date)} às {data.delivery_time}</p>
             <p className="inline-block px-4 py-2 rounded-full bg-primary text-primary-foreground font-semibold tracking-wide">{data.status}</p>
+            {data.delivered_at && (
+              <section className="border-y border-border py-4 space-y-2">
+                <h2 className="font-serif text-2xl font-semibold">Entrega realizada</h2>
+                <p className="break-words">Recebido por: <strong>{data.delivered_to || "Não informado"}</strong></p>
+                <p className="text-muted-foreground">Data e horário da entrega: <strong className="text-foreground">{formatDeliveryTime(data.delivered_at)}</strong></p>
+              </section>
+            )}
             {data.ready_photo_url ? (
               <div className="space-y-4">
                 <h2 className="font-serif text-2xl font-semibold">Sua coroa está pronta</h2>

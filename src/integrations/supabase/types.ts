@@ -213,6 +213,20 @@ export type Database = {
           product_price: number
         }[]
       }
+      get_order_delivery_tracking: {
+        Args: { _token: string }
+        Returns: {
+          delivered_at: string
+          delivered_to: string
+          delivery_date: string
+          delivery_time: string
+          honoree_name: string
+          order_number: number
+          product_name: string
+          ready_photo_url: string
+          status: string
+        }[]
+      }
       get_order_tracking: {
         Args: { _token: string }
         Returns: {

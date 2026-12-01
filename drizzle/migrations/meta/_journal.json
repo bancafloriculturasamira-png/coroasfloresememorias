@@ -50,6 +50,13 @@
       "when": 1796085073648,
       "tag": "0006_delivery_confirmation_fields",
       "breakpoints": true
+    },
+    {
+      "idx": 7,
+      "version": "7",
+      "when": 1796085688271,
+      "tag": "0007_tracking_delivery_details",
+      "breakpoints": true
     }
   ]
 }
