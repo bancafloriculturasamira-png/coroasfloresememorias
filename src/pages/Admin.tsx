@@ -1,8 +1,8 @@
-import { useEffect, useMemo, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import { Link, useSearchParams } from "react-router-dom";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import type { Session } from "@supabase/supabase-js";
-import { Bell, Camera, Loader2, LogOut, MessageCircle, Pencil, Plus, Printer, Search, Trash2 } from "lucide-react";
+import { Bell, Camera, Copy, ExternalLink, Loader2, LogOut, MessageCircle, Pencil, Plus, Printer, Search, Trash2 } from "lucide-react";
 import { supabase } from "@/integrations/supabase/client";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
@@ -231,7 +231,25 @@ const ReadyTab = () => {
   const { data: products = [] } = useQuery({ queryKey: ["products", "admin"], queryFn: async () => (await supabase.from("products").select("*")).data ?? [] });
   const [num, setNum] = useState("");
   const [file, setFile] = useState<File | null>(null);
+  const [preview, setPreview] = useState("");
+  const fileInput = useRef<HTMLInputElement>(null);
+  useEffect(() => {
+    if (!file) { setPreview(""); return; }
+    const url = URL.createObjectURL(file);
+    setPreview(url);
+    return () => URL.revokeObjectURL(url);
+  }, [file]);
+  useEffect(() => { setFile(null); if (fileInput.current) fileInput.current.value = ""; }, [num]);
   const order = orders.find((o) => String(o.order_number) === num.trim());
+  const trackingLink = order ? `${window.location.origin}/acompanhar/${order.client_token}` : "";
+  const copyLink = async () => {
+    try {
+      await navigator.clipboard.writeText(trackingLink);
+      toast({ title: "Link copiado" });
+    } catch {
+      toast({ title: "Não foi possível copiar", description: "Selecione e copie o link abaixo.", variant: "destructive" });
+    }
+  };
   const save = useMutation({
     mutationFn: async () => {
       if (!order || !file) throw new Error("Selecione o pedido e a foto.");
@@ -239,11 +257,12 @@ const ReadyTab = () => {
       const { error } = await supabase.from("orders").update({ ready_photo_url: url, status: "PRONTO PARA ENTREGA" }).eq("id", order.id);
       if (error) throw error;
     },
-    onSuccess: () => { qc.invalidateQueries({ queryKey: ["orders"] }); setFile(null); toast({ title: "Foto salva e status: PRONTO PARA ENTREGA" }); },
+    onSuccess: () => { qc.invalidateQueries({ queryKey: ["orders"] }); setFile(null); if (fileInput.current) fileInput.current.value = ""; toast({ title: "Foto publicada no link do cliente" }); },
     onError: (e: Error) => toast({ title: "Erro", description: e.message, variant: "destructive" }),
   });
   return (
     <div className="max-w-xl space-y-4">
+      <h2 className="font-serif text-2xl font-semibold">Foto da coroa pronta</h2>
       <div><Label htmlFor="num">1. Número do pedido</Label><Input id="num" inputMode="numeric" value={num} onChange={(e) => setNum(e.target.value)} placeholder="Ex.: 1001" className="mt-1.5" /></div>
       {num && !order && <p className="text-sm text-muted-foreground">Pedido não encontrado.</p>}
       {order && (
@@ -251,17 +270,25 @@ const ReadyTab = () => {
           <p><strong>Nº {order.order_number}</strong> — {order.product_name} · {order.honoree_name}<br /><span className="text-sm text-muted-foreground">{order.responsible_name} · {order.phone} · {order.status}</span></p>
           <div className="grid grid-cols-2 gap-3">
             <div><p className="text-sm font-semibold mb-1.5">Modelo solicitado</p><img src={orderImage(order, products as Product[])} alt={order.product_name} className="w-full aspect-[3/4] object-cover rounded" /></div>
-            <div><p className="text-sm font-semibold mb-1.5">Coroa pronta</p>{order.ready_photo_url ? <img src={order.ready_photo_url} alt="Coroa pronta" className="w-full aspect-[3/4] object-cover rounded" /> : <div className="w-full aspect-[3/4] rounded border border-dashed border-border flex items-center justify-center text-xs text-muted-foreground text-center p-2">Ainda sem foto</div>}</div>
+            <div><p className="text-sm font-semibold mb-1.5">{preview ? "Foto selecionada" : "Coroa pronta"}</p>{preview || order.ready_photo_url ? <img src={preview || order.ready_photo_url || ""} alt="Coroa pronta" className="w-full aspect-[3/4] object-contain rounded bg-secondary" /> : <div className="w-full aspect-[3/4] rounded border border-dashed border-border flex items-center justify-center text-xs text-muted-foreground text-center p-2">Ainda sem foto</div>}</div>
           </div>
-          <div><Label>2. Foto da coroa pronta</Label><Input type="file" accept="image/*" capture="environment" onChange={(e) => setFile(e.target.files?.[0] ?? null)} className="mt-1.5" /></div>
+          <div><Label htmlFor="ready-photo">2. Foto da coroa pronta</Label><Input id="ready-photo" ref={fileInput} type="file" accept="image/*" disabled={save.isPending} onChange={(e) => setFile(e.target.files?.[0] ?? null)} className="mt-1.5" /></div>
           <Button className="gap-2 w-full" onClick={() => save.mutate()} disabled={!file || save.isPending}>
-            {save.isPending ? <Loader2 className="w-4 h-4 animate-spin" /> : <><Camera className="w-4 h-4" />3. Salvar foto e marcar PRONTO PARA ENTREGA</>}
+            {save.isPending ? <Loader2 className="w-4 h-4 animate-spin" /> : <><Camera className="w-4 h-4" />Publicar foto no link do cliente</>}
           </Button>
           {order.ready_photo_url && (
+            <div className="space-y-3 border-t border-border pt-4">
+              <Label htmlFor="client-photo-link">Link da foto para o cliente</Label>
+              <Input id="client-photo-link" value={trackingLink} readOnly onFocus={(e) => e.target.select()} />
+              <div className="flex flex-wrap gap-2">
+                <Button variant="outline" onClick={copyLink}><Copy />Copiar link</Button>
+                <Button variant="outline" asChild><a href={trackingLink} target="_blank" rel="noopener noreferrer"><ExternalLink />Ver como cliente</a></Button>
+              </div>
             <Button variant="accent" className="gap-2 w-full" asChild>
               <a href={waLink(order.phone, `Olá, ${order.responsible_name}! A coroa do pedido nº ${order.order_number} (${order.product_name}) em homenagem a ${order.honoree_name} está pronta para entrega.\n\nVeja a foto: ${window.location.origin}/acompanhar/${order.client_token}\n\nFlores & Memórias`)} target="_blank" rel="noopener noreferrer">
                 <MessageCircle className="w-4 h-4" />4. Enviar foto ao cliente pelo WhatsApp</a>
             </Button>
+            </div>
           )}
         </div>
       )}
