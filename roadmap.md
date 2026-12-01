@@ -1,4 +1,5 @@
 # Roadmap
+- [x] Link Presentes ao lado de Contato no menu superior, para a loja indicada
 - [ ] Abrir pagamento integrado por Pix/cartão ao finalizar, sem Shopify, mantendo catálogo e painel — aguarda conexão compatível
 - [x] Edição administrativa do falecido, faixa, local e horário do pedido
 - [x] Atalhos clicáveis dos pedidos PRONTO PARA ENTREGA na aba COROA PRONTA

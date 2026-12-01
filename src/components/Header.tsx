@@ -21,6 +21,9 @@ const Header = () => {
             <a href="/#contato" className="text-muted-foreground hover:text-foreground transition-colors">
               Contato
             </a>
+            <a href="https://floriculturasamiraflores.offstore.me" className="text-muted-foreground hover:text-foreground transition-colors">
+              Presentes
+            </a>
           </nav>
 
           <Button size="sm" className="gap-2" asChild>
@@ -32,7 +35,7 @@ const Header = () => {
           </Button>
         </div>
 
-        <nav className="flex md:hidden items-center justify-center gap-6 h-11 border-t border-border" aria-label="Menu móvel">
+        <nav className="flex md:hidden items-center justify-center gap-4 h-11 border-t border-border" aria-label="Menu móvel">
           <a href="/#catalogo" className="text-sm text-muted-foreground hover:text-foreground transition-colors">
             Catálogo
           </a>
@@ -41,6 +44,9 @@ const Header = () => {
           </a>
           <a href="/#contato" className="text-sm text-muted-foreground hover:text-foreground transition-colors">
             Contato
+          </a>
+          <a href="https://floriculturasamiraflores.offstore.me" className="text-sm text-muted-foreground hover:text-foreground transition-colors">
+            Presentes
           </a>
         </nav>
       </div>
