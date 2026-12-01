@@ -16,6 +16,7 @@ import { Badge } from "@/components/ui/badge";
 import { useToast } from "@/hooks/use-toast";
 import OrderSheet from "@/components/OrderSheet";
 import CompletedOrdersTab from "@/components/CompletedOrdersTab";
+import { readyOrders } from "@/lib/readyOrders";
 import { coroaImage } from "@/lib/coroaImages";
 import { fetchProducts, formatDate, formatPrice, ORDER_STATUSES, waLink, type Order, type Product } from "@/lib/shop";
 
@@ -293,6 +294,22 @@ const ReadyTab = () => {
   return (
     <div className="max-w-xl space-y-4">
       <h2 className="font-serif text-2xl font-semibold">Foto da coroa pronta</h2>
+      <div className="space-y-3">
+        <h3 className="text-sm font-semibold">Prontos para entrega</h3>
+        {readyOrders(orders).length === 0 ? <p className="text-sm text-muted-foreground">Nenhum pedido pronto para entrega.</p> : (
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
+            {readyOrders(orders).map((item) => (
+              <Button key={item.id} variant={num.trim() === String(item.order_number) ? "default" : "outline"}
+                className="h-auto min-h-16 justify-start gap-3 p-3 text-left whitespace-normal"
+                aria-label={`Abrir pedido nº ${item.order_number}`} aria-pressed={num.trim() === String(item.order_number)}
+                title={`Abrir pedido nº ${item.order_number}`} onClick={() => setNum(String(item.order_number))}>
+                <Camera className="w-5 h-5 shrink-0" />
+                <span className="min-w-0"><strong className="block">Nº {item.order_number}</strong><span className="block text-xs break-words">{item.product_name} · {item.honoree_name}</span></span>
+              </Button>
+            ))}
+          </div>
+        )}
+      </div>
       <div><Label htmlFor="num">1. Número do pedido</Label><Input id="num" inputMode="numeric" value={num} onChange={(e) => setNum(e.target.value)} placeholder="Ex.: 1001" className="mt-1.5" /></div>
       {num && !order && <p className="text-sm text-muted-foreground">Pedido não encontrado.</p>}
       {order && (
