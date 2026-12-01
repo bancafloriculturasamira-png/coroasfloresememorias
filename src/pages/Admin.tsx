@@ -15,6 +15,7 @@ import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@
 import { Badge } from "@/components/ui/badge";
 import { useToast } from "@/hooks/use-toast";
 import OrderSheet from "@/components/OrderSheet";
+import CompletedOrdersTab from "@/components/CompletedOrdersTab";
 import { coroaImage } from "@/lib/coroaImages";
 import { fetchProducts, formatDate, formatPrice, ORDER_STATUSES, waLink, type Order, type Product } from "@/lib/shop";
 
@@ -392,10 +393,12 @@ const Admin = () => {
           <TabsList className="mb-6 flex-wrap h-auto">
             <TabsTrigger value="pedidos">Pedidos{unseen ? ` (${unseen})` : ""}</TabsTrigger>
             <TabsTrigger value="pronta">COROA PRONTA</TabsTrigger>
+            <TabsTrigger value="finalizados">PEDIDOS FINALIZADOS</TabsTrigger>
             <TabsTrigger value="catalogo">Catálogo</TabsTrigger>
           </TabsList>
           <TabsContent value="pedidos"><OrdersTab products={products} /></TabsContent>
           <TabsContent value="pronta"><ReadyTab /></TabsContent>
+          <TabsContent value="finalizados"><CompletedOrdersTab products={products} /></TabsContent>
           <TabsContent value="catalogo"><CatalogTab products={products} /></TabsContent>
         </Tabs>
       </main>
