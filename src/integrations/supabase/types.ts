@@ -46,6 +46,8 @@ export type Database = {
           address: string
           client_token: string
           created_at: string
+          delivered_at: string | null
+          delivered_to: string | null
           delivery_date: string
           delivery_place: string
           delivery_time: string
@@ -69,6 +71,8 @@ export type Database = {
           address: string
           client_token: string
           created_at?: string
+          delivered_at?: string | null
+          delivered_to?: string | null
           delivery_date: string
           delivery_place: string
           delivery_time: string
@@ -92,6 +96,8 @@ export type Database = {
           address?: string
           client_token?: string
           created_at?: string
+          delivered_at?: string | null
+          delivered_to?: string | null
           delivery_date?: string
           delivery_place?: string
           delivery_time?: string

@@ -2,7 +2,7 @@ import { useEffect, useMemo, useRef, useState } from "react";
 import { Link, useSearchParams } from "react-router-dom";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import type { Session } from "@supabase/supabase-js";
-import { Bell, Camera, Copy, ExternalLink, Loader2, LogOut, MessageCircle, Pencil, Plus, Printer, Search, Trash2 } from "lucide-react";
+import { Bell, Camera, Copy, ExternalLink, Loader2, LogOut, MessageCircle, Pencil, Plus, Printer, Search, Trash2, Truck } from "lucide-react";
 import { supabase } from "@/integrations/supabase/client";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
@@ -224,6 +224,16 @@ const CatalogTab = ({ products }: { products: Product[] }) => {
 };
 
 /* ---------- Coroa Pronta ---------- */
+const pad = (n: number) => String(n).padStart(2, "0");
+
+const toLocalInput = (iso: string) => {
+  const d = new Date(iso);
+  return `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}T${pad(d.getHours())}:${pad(d.getMinutes())}`;
+};
+
+const formatDateTime = (iso: string) =>
+  new Date(iso).toLocaleString("pt-BR", { day: "2-digit", month: "2-digit", year: "numeric", hour: "2-digit", minute: "2-digit" });
+
 const ReadyTab = () => {
   const qc = useQueryClient();
   const { toast } = useToast();
@@ -241,6 +251,12 @@ const ReadyTab = () => {
   }, [file]);
   useEffect(() => { setFile(null); if (fileInput.current) fileInput.current.value = ""; }, [num]);
   const order = orders.find((o) => String(o.order_number) === num.trim());
+  const [deliveredTo, setDeliveredTo] = useState("");
+  const [deliveredAt, setDeliveredAt] = useState("");
+  useEffect(() => {
+    setDeliveredTo(order?.delivered_to ?? "");
+    setDeliveredAt(order?.delivered_at ? toLocalInput(order.delivered_at) : "");
+  }, [order?.id, order?.delivered_to, order?.delivered_at]);
   const trackingLink = order ? `${window.location.origin}/acompanhar/${order.client_token}` : "";
   const copyLink = async () => {
     try {
@@ -258,6 +274,19 @@ const ReadyTab = () => {
       if (error) throw error;
     },
     onSuccess: () => { qc.invalidateQueries({ queryKey: ["orders"] }); setFile(null); if (fileInput.current) fileInput.current.value = ""; toast({ title: "Foto publicada no link do cliente" }); },
+    onError: (e: Error) => toast({ title: "Erro", description: e.message, variant: "destructive" }),
+  });
+  const saveDelivery = useMutation({
+    mutationFn: async () => {
+      if (!order) throw new Error("Selecione o pedido.");
+      if (!deliveredTo.trim()) throw new Error("Informe quem recebeu a coroa.");
+      if (!deliveredAt) throw new Error("Informe a data e o horário da entrega.");
+      const { error } = await supabase.from("orders")
+        .update({ delivered_to: deliveredTo.trim(), delivered_at: new Date(deliveredAt).toISOString(), status: "ENTREGUE" })
+        .eq("id", order.id);
+      if (error) throw error;
+    },
+    onSuccess: () => { qc.invalidateQueries({ queryKey: ["orders"] }); toast({ title: "Entrega registrada" }); },
     onError: (e: Error) => toast({ title: "Erro", description: e.message, variant: "destructive" }),
   });
   return (
@@ -290,6 +319,27 @@ const ReadyTab = () => {
             </Button>
             </div>
           )}
+          <div className="border-t border-border pt-4 space-y-3">
+            <p className="text-sm font-semibold flex items-center gap-2"><Truck className="w-4 h-4" />Entrega</p>
+            {order.delivered_at ? (
+              <div className="bg-secondary rounded-lg p-3 text-sm">
+                <p><strong>Entregue a {order.delivered_to || "não informado"}</strong></p>
+                <p className="text-muted-foreground">Horário da entrega: {formatDateTime(order.delivered_at)}</p>
+              </div>
+            ) : (
+              <p className="text-sm text-muted-foreground">Ainda não registrada.</p>
+            )}
+            <div><Label htmlFor="delivered-to">Quem recebeu</Label><Input id="delivered-to" value={deliveredTo} onChange={(e) => setDeliveredTo(e.target.value)} placeholder="Ex.: João da Silva, funcionário do cemitério" className="mt-1.5" /></div>
+            <div><Label htmlFor="delivered-at">Data e horário da entrega</Label><Input id="delivered-at" type="datetime-local" value={deliveredAt} onChange={(e) => setDeliveredAt(e.target.value)} className="mt-1.5" /></div>
+            <Button variant="accent" className="gap-2 w-full" onClick={() => saveDelivery.mutate()} disabled={saveDelivery.isPending}>
+              {saveDelivery.isPending ? <Loader2 className="w-4 h-4 animate-spin" /> : <><Truck className="w-4 h-4" />{order.delivered_at ? "Atualizar entrega" : "Registrar entrega"}</>}
+            </Button>
+            {order.delivered_at && (
+              <Button variant="outline" className="gap-2 w-full" asChild>
+                <a href={waLink(order.phone, `Olá, ${order.responsible_name}! Sua coroa do pedido nº ${order.order_number} foi entregue a ${order.delivered_to || "responsável no local"} em ${formatDateTime(order.delivered_at)}.\n\nFlores & Memórias`)} target="_blank" rel="noopener noreferrer"><MessageCircle className="w-4 h-4" />Avisar cliente pelo WhatsApp</a>
+              </Button>
+            )}
+          </div>
         </div>
       )}
     </div>
