@@ -6,3 +6,4 @@
 - Completed orders use a dedicated paginated admin query and integer-cent totals from order prices, so the history and sum are not truncated by the active-orders limit.
 - Client tracking reads limited order and delivery fields through a token-scoped RPC; delivery times display in America/Sao_Paulo so clients see the local delivery time consistently.
 - Ready-order shortcuts reuse the admin orders cache and select orders by number, so status updates refresh the shortcuts without a separate selection flow.
+- Admin order edits patch only tribute and scheduled-delivery fields and read back the saved row, preserving price, customer identity, status and tracking token.

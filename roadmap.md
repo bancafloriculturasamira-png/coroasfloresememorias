@@ -1,4 +1,5 @@
 # Roadmap
+- [x] Edição administrativa do falecido, faixa, local e horário do pedido
 - [x] Atalhos clicáveis dos pedidos PRONTO PARA ENTREGA na aba COROA PRONTA
 - [x] Mostrar recebedor e horário acima da foto no link do cliente
 - [x] Aba PEDIDOS FINALIZADOS com todos os pedidos entregues e total abaixo

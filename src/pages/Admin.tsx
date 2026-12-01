@@ -15,6 +15,7 @@ import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@
 import { Badge } from "@/components/ui/badge";
 import { useToast } from "@/hooks/use-toast";
 import OrderSheet from "@/components/OrderSheet";
+import OrderEditor from "@/components/OrderEditor";
 import CompletedOrdersTab from "@/components/CompletedOrdersTab";
 import { readyOrders } from "@/lib/readyOrders";
 import { coroaImage } from "@/lib/coroaImages";
@@ -136,6 +137,7 @@ const OrdersTab = ({ products }: { products: Product[] }) => {
           <DialogHeader><DialogTitle>Ficha do pedido</DialogTitle></DialogHeader>
           {open && (
             <div className="space-y-4">
+              <OrderEditor key={open.id} order={open} onSaved={setOpen} />
               <OrderSheet order={open} image={orderImage(open, products)} />
               {open.ready_photo_url && <div><p className="text-sm font-semibold mb-2">Coroa pronta</p><img src={open.ready_photo_url} alt="Coroa pronta" className="max-h-64 rounded" /></div>}
               <div className="flex flex-wrap gap-3 items-center">
